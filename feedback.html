@@ -125,6 +125,8 @@
   var F_SCORE = 'q3_scale1', F_COMMENTS = 'q4_textarea2', F_TOKEN = 'q5_textbox3';
   // Must match SURVEY_REVIEW_MIN_SCORE in the bridge (Ethan, 2026-12-10: 9 or higher).
   var REVIEW_MIN = 9;
+  // Our intake system's lookup for a returning link (Ethan, 2026-12-11: "Yes, put it in the page"). It answers a link's own score and words only.
+  var LOOKUP = 'https://script.google.com/macros/s/AKfycbweg7Wx2xP4U_EAsmyZXlgZ3NFZkkljHm37tKVQ3jJKmp-rhCWSKwx0HC0ikNzLpAIW/exec';
 
   var $ = function (id) { return document.getElementById(id); };
   var token = '', forReview = false;
@@ -151,7 +153,10 @@
 
   function after(score, back) {
     if (score >= REVIEW_MIN) {
-      if (words) { $('fbQuote').textContent = words; }
+      if (words) {
+        $('fbQuote').textContent = words; $('fbHasWords').hidden = false;
+        $('fbGoogle').innerHTML = 'Copy my words and open Google <span class="arrow" aria-hidden="true">&rarr;</span>';
+      }
       else {
         $('fbHasWords').hidden = true;
         $('fbGoogle').innerHTML = 'Leave a Google review <span class="arrow" aria-hidden="true">&rarr;</span>';
@@ -165,7 +170,7 @@
   }
 
   function show(id) {
-    $('fbAsk').hidden = true;
+    ['fbAsk', 'fbReview', 'fbThanks'].forEach(function (x) { $(x).hidden = true; });
     var el = $(id); el.hidden = false;
     try { el.focus(); window.scrollTo(0, 0); } catch (e) {}
   }
@@ -223,7 +228,22 @@
   if (was) { words = String(was.words || ''); after(was.score, true); }
   // The review reminder's link (&r=1) on a device that has no saved answer: the answer is already with us, so show
   // the review step, without the words, never the survey a second time.
-  else if (forReview && token) { after(REVIEW_MIN, true); }
+  else {
+    if (forReview && token) { after(REVIEW_MIN, true); }
+    // Another device than the one the client answered on: ask our own system for this link's answer (their score and
+    // their own words, nothing else), keep it here, and show the same welcome-back step. No answer on file = the form.
+    if (token.length >= 16 && window.fetch) {
+      fetch(LOOKUP + '?survey=mine&t=' + encodeURIComponent(token), { redirect: 'follow' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || j.ok !== true || typeof j.score !== 'number' || saved()) return;
+          words = String(j.words || '');
+          save(j.score, words);
+          after(j.score, true);
+        })
+        .catch(function () {});
+    }
+  }
 })();
 </script>
 </body>
