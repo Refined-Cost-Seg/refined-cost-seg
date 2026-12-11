@@ -130,6 +130,24 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# Client survey page (linked from the bridge's survey text and email, rcs-bridge src/Survey.js): two questions, then
+# a score of 9 or more is offered its own words to paste into a Google review. Noindex, not in the sitemap (2026-12-11).
+[[redirects]]
+  from = "/feedback"
+  to = "/feedback.html"
+  status = 200
+  force = false
+
+[[headers]]
+  for = "/feedback"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/feedback.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # Referral program sign-up for past clients (linked from the T7 delivery email) — pretty URL + keep it out of search indexes (2026-10-16)
 [[redirects]]
   from = "/refer"
