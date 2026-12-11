@@ -37,6 +37,17 @@
   .btn:hover{background:var(--sage-2);border-color:var(--sage-2)}
   .btn:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
   .btn[disabled]{opacity:.6;cursor:default}
+  .btn-go{min-height:68px;text-align:center;margin-top:1.1rem;font-size:1.2rem;background:var(--sage-2);border-color:var(--sage-2);box-shadow:0 10px 28px rgba(95,114,57,.38);position:relative}
+  .btn-go:hover{background:var(--navy);border-color:var(--navy)}
+  .btn-go .arrow{font-size:1.35rem;line-height:1}
+  .tap{display:flex;align-items:center;justify-content:center;gap:.4rem;margin:1.3rem 0 0;font-weight:700;color:var(--sage-2);font-size:1rem}
+  .tap .down{display:inline-block;font-size:1.2rem}
+  @media (prefers-reduced-motion:no-preference){
+    .btn-go{animation:fbPulse 1.8s ease-out infinite}
+    .tap .down{animation:fbNudge 1.2s ease-in-out infinite}
+    @keyframes fbPulse{0%{box-shadow:0 10px 28px rgba(95,114,57,.38),0 0 0 0 rgba(95,114,57,.55)}70%{box-shadow:0 10px 28px rgba(95,114,57,.38),0 0 0 16px rgba(95,114,57,0)}100%{box-shadow:0 10px 28px rgba(95,114,57,.38),0 0 0 0 rgba(95,114,57,0)}}
+    @keyframes fbNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+  }
   .btn-ghost{background:transparent;color:var(--navy);border-color:var(--rule);font-weight:600;font-size:.95rem;min-height:46px;margin-top:.7rem}
   .btn-ghost:hover{background:var(--paper-2);border-color:var(--navy);color:var(--navy)}
   .err{color:var(--err);font-weight:600;margin:.8rem 0 0}
@@ -80,18 +91,20 @@
   <section id="fbReview" hidden tabindex="-1">
     <h1 id="fbReviewH">Thank you. One last favor?</h1>
     <p id="fbReviewP">Reviews are how other owners find a small firm like ours. Posting yours on Google takes about 30 seconds.</p>
+    <p class="tap" id="fbTap" aria-hidden="true"><span class="down">&#8595;</span> Tap this button <span class="down">&#8595;</span></p>
+    <a class="btn btn-go" id="fbGoogle" href="https://g.page/r/CQkd1Z4LgYitEAI/review" target="_blank" rel="noopener">Copy my words and open Google <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <p class="ok" id="fbCopied" role="status" aria-live="polite"></p>
     <div class="card" id="fbHasWords">
-      <h2>Your words are ready to paste</h2>
+      <h2>Then, on Google</h2>
       <ol class="steps">
-        <li>Tap the button. It copies what you wrote and opens Google.</li>
-        <li>Pick your stars, then paste into the review box.</li>
+        <li>Pick your stars.</li>
+        <li>Press and hold in the review box and choose Paste.</li>
         <li>Tap Post.</li>
       </ol>
+      <p class="muted" style="margin:0 0 .4rem">What you wrote (already copied when you tap the button):</p>
       <p class="quote" id="fbQuote" aria-label="What you wrote"></p>
+      <button class="btn btn-ghost" type="button" id="fbCopyOnly">Copy my words only</button>
     </div>
-    <a class="btn" id="fbGoogle" href="https://g.page/r/CQkd1Z4LgYitEAI/review" target="_blank" rel="noopener">Copy my words and open Google &rarr;</a>
-    <button class="btn btn-ghost" type="button" id="fbCopyOnly">Copy my words only</button>
-    <p class="ok" id="fbCopied" role="status" aria-live="polite"></p>
     <p class="muted">Your feedback has already reached us either way. Posting it publicly is up to you.</p>
   </section>
 
@@ -114,9 +127,10 @@
   var REVIEW_MIN = 9;
 
   var $ = function (id) { return document.getElementById(id); };
-  var token = '';
+  var token = '', forReview = false;
   try {
     var qs = new URLSearchParams(location.search);
+    forReview = qs.get('r') === '1';
     token = (qs.get('t') || qs.get(F_TOKEN) || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
   } catch (e) {}
 
@@ -139,8 +153,8 @@
     if (score >= REVIEW_MIN) {
       if (words) { $('fbQuote').textContent = words; }
       else {
-        $('fbHasWords').hidden = true; $('fbCopyOnly').hidden = true;
-        $('fbGoogle').innerHTML = 'Leave a Google review &rarr;';
+        $('fbHasWords').hidden = true;
+        $('fbGoogle').innerHTML = 'Leave a Google review <span class="arrow" aria-hidden="true">&rarr;</span>';
       }
       if (back) { $('fbReviewH').textContent = 'Welcome back.'; $('fbReviewP').textContent = 'Your feedback is already with us. If you have 30 seconds, your words are ready to post on Google.'; }
       show('fbReview');
@@ -207,6 +221,9 @@
 
   var was = saved();
   if (was) { words = String(was.words || ''); after(was.score, true); }
+  // The review reminder's link (&r=1) on a device that has no saved answer: the answer is already with us, so show
+  // the review step, without the words, never the survey a second time.
+  else if (forReview && token) { after(REVIEW_MIN, true); }
 })();
 </script>
 </body>
