@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How did we do? | Refined Cost Segregation</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1B2A3E;--navy-soft:#4A5969;--sage:#7C9050;--sage-2:#5F7239;--sage-pale:#E8EEDC;--paper:#FAF9F5;--paper-2:#F2F0E8;--rule:rgba(27,42,62,.16);--err:#9B2C2C}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--navy);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.6rem 1rem;z-index:50}
+  .skip-link:focus{left:0}
+  .fb-head{padding:1.1rem 1.25rem;border-bottom:1px solid var(--rule);background:#fff}
+  .fb-head img{height:38px;width:auto;display:block}
+  main{max-width:620px;margin:0 auto;padding:2rem 1.25rem 3.5rem}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(1.8rem,6vw,2.4rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 .6rem}
+  h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:1.35rem;line-height:1.2;margin:0 0 .5rem}
+  p{margin:0 0 1rem}
+  .muted{color:var(--navy-soft);font-size:.95rem}
+  fieldset{border:0;padding:0;margin:1.6rem 0 0}
+  legend,label.q{display:block;font-weight:700;margin:0 0 .6rem;padding:0}
+  .scale{display:grid;grid-template-columns:repeat(11,1fr);gap:.3rem}
+  .scale label{position:relative;display:block}
+  .scale input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .scale span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1.5px solid var(--rule);border-radius:10px;background:#fff;font-weight:700;font-size:1rem}
+  .scale input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff}
+  .scale input:focus-visible + span{outline:3px solid var(--sage);outline-offset:2px}
+  .ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--navy-soft);margin-top:.4rem}
+  textarea{width:100%;min-height:140px;padding:.85rem .95rem;border:1.5px solid var(--rule);border-radius:12px;background:#fff;color:var(--navy);font:inherit;resize:vertical}
+  textarea:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:54px;margin-top:1.4rem;padding:.9rem 1.4rem;border-radius:999px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--sage-2);border-color:var(--sage-2)}
+  .btn:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+  .btn[disabled]{opacity:.6;cursor:default}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:var(--rule);font-weight:600;font-size:.95rem;min-height:46px;margin-top:.7rem}
+  .btn-ghost:hover{background:var(--paper-2);border-color:var(--navy);color:var(--navy)}
+  .err{color:var(--err);font-weight:600;margin:.8rem 0 0}
+  .card{background:#fff;border:1.5px solid var(--rule);border-radius:16px;padding:1.3rem 1.2rem;margin-top:1.4rem}
+  .steps{margin:0 0 1rem;padding-left:1.25rem}
+  .steps li{margin:.25rem 0}
+  .quote{background:var(--sage-pale);border-radius:12px;padding:.9rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.98rem;margin:0 0 .2rem;user-select:all;-webkit-user-select:all}
+  .ok{color:var(--sage-2);font-weight:700;margin:.8rem 0 0;min-height:1.4em}
+  [hidden]{display:none !important}
+  @media (prefers-reduced-motion:no-preference){.btn{transition:background .2s,border-color .2s}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#fb-main">Skip to main content</a>
+<header class="fb-head">
+  <a href="https://www.refinedcostseg.com/" aria-label="Refined Cost Segregation home"><img src="/assets/logo-mark.png" alt="Refined Cost Segregation"></a>
+</header>
+
+<main id="fb-main">
+
+  <!-- Step 1: the two questions -->
+  <section id="fbAsk">
+    <h1>How did we do?</h1>
+    <p class="muted">Two questions, about a minute. Every answer is read by a person at our firm.</p>
+    <form id="fbForm" novalidate>
+      <fieldset>
+        <legend id="fbScoreQ">How likely are you to recommend Refined Cost Segregation to another property owner?</legend>
+        <div class="scale" role="radiogroup" aria-labelledby="fbScoreQ" id="fbScale"></div>
+        <div class="ends" aria-hidden="true"><span>0 &middot; Not likely</span><span>10 &middot; Very likely</span></div>
+      </fieldset>
+      <fieldset>
+        <label class="q" for="fbComments">What went well, and what could we do better?</label>
+        <textarea id="fbComments" name="comments" maxlength="3000" placeholder="A sentence or two is plenty."></textarea>
+      </fieldset>
+      <p class="err" id="fbErr" role="alert" hidden></p>
+      <button class="btn" type="submit" id="fbSend">Send feedback</button>
+    </form>
+  </section>
+
+  <!-- Step 2a: the Google review prompt -->
+  <section id="fbReview" hidden tabindex="-1">
+    <h1 id="fbReviewH">Thank you. One last favor?</h1>
+    <p id="fbReviewP">Reviews are how other owners find a small firm like ours. Posting yours on Google takes about 30 seconds.</p>
+    <div class="card" id="fbHasWords">
+      <h2>Your words are ready to paste</h2>
+      <ol class="steps">
+        <li>Tap the button. It copies what you wrote and opens Google.</li>
+        <li>Pick your stars, then paste into the review box.</li>
+        <li>Tap Post.</li>
+      </ol>
+      <p class="quote" id="fbQuote" aria-label="What you wrote"></p>
+    </div>
+    <a class="btn" id="fbGoogle" href="https://g.page/r/CQkd1Z4LgYitEAI/review" target="_blank" rel="noopener">Copy my words and open Google &rarr;</a>
+    <button class="btn btn-ghost" type="button" id="fbCopyOnly">Copy my words only</button>
+    <p class="ok" id="fbCopied" role="status" aria-live="polite"></p>
+    <p class="muted">Your feedback has already reached us either way. Posting it publicly is up to you.</p>
+  </section>
+
+  <!-- Step 2b: plain thank-you -->
+  <section id="fbThanks" hidden tabindex="-1">
+    <h1 id="fbThanksH">Thank you.</h1>
+    <p>Your feedback has reached us, and a person at our firm will read it. If something needs fixing, we will be in touch.</p>
+    <p class="muted">Questions in the meantime? Call or text <a href="tel:+14142061948">(414) 206-1948</a>.</p>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // The survey form the bridge reads (rcs-bridge src/Survey.js). The page posts the same three fields the form has.
+  var FORM_ID = '263437655721058';
+  var F_SCORE = 'q3_scale1', F_COMMENTS = 'q4_textarea2', F_TOKEN = 'q5_textbox3';
+  // Must match SURVEY_REVIEW_MIN_SCORE in the bridge (Ethan, 2026-12-10: 9 or higher).
+  var REVIEW_MIN = 9;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var token = '';
+  try {
+    var qs = new URLSearchParams(location.search);
+    token = (qs.get('t') || qs.get(F_TOKEN) || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+  } catch (e) {}
+
+  var scale = $('fbScale');
+  for (var i = 0; i <= 10; i++) {
+    var l = document.createElement('label');
+    l.innerHTML = '<input type="radio" name="score" value="' + i + '" aria-label="' + i + ' out of 10"><span aria-hidden="true">' + i + '</span>';
+    scale.appendChild(l);
+  }
+
+  var words = '';
+
+  // One answer a link: the answer is kept on this device under the link's token, so coming back to the same link
+  // shows the client's own words and the copy button again, never a blank survey.
+  var KEY = 'rcsFeedback:' + (token || 'none');
+  function saved() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && typeof v.score === 'number' ? v : null; } catch (e) { return null; } }
+  function save(score, text) { try { localStorage.setItem(KEY, JSON.stringify({ score: score, words: text, at: new Date().toISOString() })); } catch (e) {} }
+
+  function after(score, back) {
+    if (score >= REVIEW_MIN) {
+      if (words) { $('fbQuote').textContent = words; }
+      else {
+        $('fbHasWords').hidden = true; $('fbCopyOnly').hidden = true;
+        $('fbGoogle').innerHTML = 'Leave a Google review &rarr;';
+      }
+      if (back) { $('fbReviewH').textContent = 'Welcome back.'; $('fbReviewP').textContent = 'Your feedback is already with us. If you have 30 seconds, your words are ready to post on Google.'; }
+      show('fbReview');
+    } else {
+      if (back) { $('fbThanksH').textContent = 'We have your feedback.'; }
+      show('fbThanks');
+    }
+  }
+
+  function show(id) {
+    $('fbAsk').hidden = true;
+    var el = $(id); el.hidden = false;
+    try { el.focus(); window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function copyWords() {
+    if (!words) return Promise.resolve(false);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(words).then(function () { return true; }, function () { return legacyCopy(); });
+    }
+    return Promise.resolve(legacyCopy());
+  }
+  function legacyCopy() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = words; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, words.length);
+      var ok = document.execCommand('copy'); document.body.removeChild(ta); return !!ok;
+    } catch (e) { return false; }
+  }
+  function said(ok) {
+    $('fbCopied').textContent = ok ? 'Copied. Paste it into the Google review box.' : 'Could not copy automatically. Press and hold your words above to copy them.';
+  }
+
+  function send(score, comments) {
+    var body = new URLSearchParams();
+    body.set('formID', FORM_ID);
+    body.set(F_SCORE, String(score));
+    body.set(F_COMMENTS, comments);
+    body.set(F_TOKEN, token);
+    body.set('simple_spc', FORM_ID + '-' + FORM_ID);
+    body.set('website', '');
+    // no-cors: the answer cannot be read, only whether the request left. keepalive lets it finish if the page changes.
+    return fetch('https://submit.jotform.com/submit/' + FORM_ID, { method: 'POST', mode: 'no-cors', body: body, keepalive: true });
+  }
+
+  $('fbForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = $('fbErr'); err.hidden = true;
+    var picked = document.querySelector('input[name="score"]:checked');
+    if (!picked) { err.textContent = 'Please pick a number from 0 to 10.'; err.hidden = false; scale.querySelector('input').focus(); return; }
+    var score = parseInt(picked.value, 10);
+    words = ($('fbComments').value || '').trim();
+    var btn = $('fbSend'); btn.disabled = true; btn.textContent = 'Sending…';
+    send(score, words).then(function () { save(score, words); after(score, false); }, function () {
+      btn.disabled = false; btn.textContent = 'Send feedback';
+      err.textContent = 'That did not send. Check your connection and tap Send feedback again.'; err.hidden = false;
+    });
+  });
+
+  // The link opens Google by itself (a real link, so no pop-up blocker); the copy rides the same tap.
+  $('fbGoogle').addEventListener('click', function () { copyWords().then(function (ok) { if (words) said(ok); }); });
+  $('fbCopyOnly').addEventListener('click', function () { copyWords().then(said); });
+
+  var was = saved();
+  if (was) { words = String(was.words || ''); after(was.score, true); }
+})();
+</script>
+</body>
+</html>
