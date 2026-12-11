@@ -78,8 +78,8 @@
 
   <!-- Step 2a: the Google review prompt -->
   <section id="fbReview" hidden tabindex="-1">
-    <h1>Thank you. One last favor?</h1>
-    <p>Reviews are how other owners find a small firm like ours. Posting yours on Google takes about 30 seconds.</p>
+    <h1 id="fbReviewH">Thank you. One last favor?</h1>
+    <p id="fbReviewP">Reviews are how other owners find a small firm like ours. Posting yours on Google takes about 30 seconds.</p>
     <div class="card" id="fbHasWords">
       <h2>Your words are ready to paste</h2>
       <ol class="steps">
@@ -97,7 +97,7 @@
 
   <!-- Step 2b: plain thank-you -->
   <section id="fbThanks" hidden tabindex="-1">
-    <h1>Thank you.</h1>
+    <h1 id="fbThanksH">Thank you.</h1>
     <p>Your feedback has reached us, and a person at our firm will read it. If something needs fixing, we will be in touch.</p>
     <p class="muted">Questions in the meantime? Call or text <a href="tel:+14142061948">(414) 206-1948</a>.</p>
   </section>
@@ -128,6 +128,27 @@
   }
 
   var words = '';
+
+  // One answer a link: the answer is kept on this device under the link's token, so coming back to the same link
+  // shows the client's own words and the copy button again, never a blank survey.
+  var KEY = 'rcsFeedback:' + (token || 'none');
+  function saved() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && typeof v.score === 'number' ? v : null; } catch (e) { return null; } }
+  function save(score, text) { try { localStorage.setItem(KEY, JSON.stringify({ score: score, words: text, at: new Date().toISOString() })); } catch (e) {} }
+
+  function after(score, back) {
+    if (score >= REVIEW_MIN) {
+      if (words) { $('fbQuote').textContent = words; }
+      else {
+        $('fbHasWords').hidden = true; $('fbCopyOnly').hidden = true;
+        $('fbGoogle').innerHTML = 'Leave a Google review &rarr;';
+      }
+      if (back) { $('fbReviewH').textContent = 'Welcome back.'; $('fbReviewP').textContent = 'Your feedback is already with us. If you have 30 seconds, your words are ready to post on Google.'; }
+      show('fbReview');
+    } else {
+      if (back) { $('fbThanksH').textContent = 'We have your feedback.'; }
+      show('fbThanks');
+    }
+  }
 
   function show(id) {
     $('fbAsk').hidden = true;
@@ -174,16 +195,7 @@
     var score = parseInt(picked.value, 10);
     words = ($('fbComments').value || '').trim();
     var btn = $('fbSend'); btn.disabled = true; btn.textContent = 'Sending…';
-    send(score, words).then(function () {
-      if (score >= REVIEW_MIN) {
-        if (words) { $('fbQuote').textContent = words; }
-        else {
-          $('fbHasWords').hidden = true; $('fbCopyOnly').hidden = true;
-          $('fbGoogle').innerHTML = 'Leave a Google review &rarr;';
-        }
-        show('fbReview');
-      } else { show('fbThanks'); }
-    }, function () {
+    send(score, words).then(function () { save(score, words); after(score, false); }, function () {
       btn.disabled = false; btn.textContent = 'Send feedback';
       err.textContent = 'That did not send. Check your connection and tap Send feedback again.'; err.hidden = false;
     });
@@ -192,6 +204,9 @@
   // The link opens Google by itself (a real link, so no pop-up blocker); the copy rides the same tap.
   $('fbGoogle').addEventListener('click', function () { copyWords().then(function (ok) { if (words) said(ok); }); });
   $('fbCopyOnly').addEventListener('click', function () { copyWords().then(said); });
+
+  var was = saved();
+  if (was) { words = String(was.words || ''); after(was.score, true); }
 })();
 </script>
 </body>
