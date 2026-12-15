@@ -450,6 +450,21 @@ crawler that matches a named group ignores the `*` group entirely. Note also tha
 `publish = "."` means any new top-level path is served publicly — `tools/` is
 reachable at /tools/qq-encrypt.mjs and must stay free of secrets and figures.
 
+
+### The fee base is purchase price plus improvements (2026-12-15)
+
+The owner's decision of 2026-12-15: the study fee is computed on the purchase price **plus the improvement
+dollars the study covers**. The formula itself did not change and is not written here (pricing is private: it
+lives in the bridge repo's `src/Nurture.js` and on the order form). What that means on this site:
+
+- **`/qd-h4m9` (quote desk):** each study has an optional "Improvements in the study" box. It is sent to the
+  bridge with the quote and recorded beside it; the quoter still types the price.
+- **`/qq-x7k4` (quick quote): NOT yet updated.** Its payload still computes on the purchase price alone. Adding
+  an improvements box means editing the local plaintext payload and re-encrypting it with the two lines above,
+  and both the plaintext and the access code are the owner's. Until then, add the improvement dollars to the
+  purchase price box by hand: the result is the same number.
+- No public page shows a fee, so nothing else here moves.
+
 ## 2026-09-28/29 — paid-ads landing pages and the refund sentence
 
 - **`/go/*` landing pages** (noindex header + meta, not in the sitemap, redirects in `netlify.toml`): cost-seg (A) + cost-seg-b, rental, luxury-str + -b, multifamily + -b, bonus + -b, extension. Every page: estimate section directly under the hero, Jotform iframe mounted on load (preconnects to form.jotform.com and cdn.jotfor.ms), `<noscript>` iframe kept (the daily pulse's breaker curls for `JotFormIFrame` / `form.jotform.com` and pauses campaigns whose page lacks it). Google tag AW-18476695308 on these pages only; the "LP Form Start (interaction)" conversion and Plausible `Form Start` fire once on first focus into the form, `LP View` on load. Keep all of that when editing a `/go/*` page.
