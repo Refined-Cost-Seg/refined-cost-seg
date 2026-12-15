@@ -77,7 +77,11 @@ REVIEW WORDING (Ethan, 2026-10-17 — never violate): describe the review as "a 
 quality-control review" (or "quality-control review"). NEVER claim a credential: no "licensed tax
 professional", "licensed tax pros", "licensed-professional sign-off", "Licensed-pro reviewed", "signed off by a qualified
 …", "EA", "CPA-reviewed" or any named reviewer. Applies to body copy, CTA blocks, meta and
-JSON-LD alike. Privacy and audit-support pages are counsel-only: flag, never edit.
+JSON-LD alike. Also retired 2026-12-15 (reviewer call C-0079, G9): "ATG-aligned", "Professionally
+reviewed", "Built by tax professionals". "Licensed tax professional" appears only as a third party the
+client picks ("a licensed tax professional you choose"). The terms, privacy and audit-support pages are
+legal text: flag, never edit, unless the owners' written decision is recorded (see "2026-12-15 — Study
+Terms v1.0" below).
 Pick a clean keyword-rich slug, e.g. `when-to-do-a-cost-seg-study.html`.
 
 PRICING IS PRIVATE (standing rule as of July 12, 2026 — never violate): never state the
@@ -452,6 +456,17 @@ reachable at /tools/qq-encrypt.mjs and must stay free of secrets and figures.
 - **`/go/extension`** stays up until the extension message comes out of the account on Oct 9; then remove the page and its redirect in one PR.
 - **Refund sentence** (Ethan's written sign-off 2026-09-29), live on `/invest` (Secure checkout step) and `/` (Checkout & questionnaire step), PR #19: "If, after reviewing your questionnaire and photos, we conclude that a study would not be worth doing for your property, or we cannot complete it, your payment is refunded in full. Once your report is delivered, the fee is earned." Any change to it is legal text: Ethan's written sign-off first. It also lives in the bridge's T2/M1 emails; change both places together.
 - **Push check:** once, a container push printed "Everything up-to-date" after a proxy 403 and PR #18 merged with no diff. After every push compare `git rev-parse origin/<branch>` with HEAD, and live-check the page after Netlify publishes.
+
+## 2026-12-15 — Study Terms v1.0 live at `/terms` (reviewer call C-0079)
+
+- **The decision, both owners.** Reviewer, on the Reviewer Calls sheet, C-0079, 2026-12-12: "G1 to G3 and G5 to G9 approved as written. G4 change … The terms can go live now." Ethan, 2026-12-14: "good to go live, better to have something imperfect than nothing." So `/terms` was published **before counsel review**. Counsel review still happens (who and at what quoted cost is agreed in writing by both owners first); a change after it is a new version number and a new effective date on the page, never a silent edit.
+- **`/terms`** (`terms.html`, route in `netlify.toml`, in `sitemap.xml` and `llms.txt`): Study Terms v1.0, sections 1 to 15, and **Schedule A, Audit Support** (`/terms#schedule-a`). Section 10 carries the reviewer's G4 wording verbatim. The text's source is `LEGAL-BASE-RESOLUTION_HANDOFF_2026-12-12.md` in Drive ▸ Handoffs; the filed copy is `STUDY_TERMS_v1.0_2026-12-15.md` beside it. **Do not reword any of it.**
+- **Linked from:** every footer (Terms, before Privacy), the `/go/*` fine print, and one sentence after the refund sentence on `/` and `/invest` ("Orders are under our Study Terms."). The refund sentence itself is unchanged.
+- **Audit-support page:** "subject to the terms of your engagement agreement" (an agreement that never existed) now reads "provided under Schedule A of our Study Terms". Formal IRS representation is "a separate engagement with a licensed tax professional you choose", no longer "one of our licensed tax professionals".
+- **G8, Extended off sale:** the 10-year tier reads "Not currently offered" on `/audit-support` and is out of the home service card, both JSON-LD blocks, `llms.txt` and the quote desk's selector (`qd-h4m9.html`). Still to do outside this repo: the order form's own Extended option (Jotform q113, a mapped question: its own change in rcs-bridge).
+- **G9, credential phrases:** "ATG-aligned", "Professionally reviewed", "Built by tax professionals" and "reviewed by a licensed tax professional" are gone from every page, meta tag, JSON-LD block and `llms.txt`; the footer strip is "Audit-ready · Quality-control reviewed". Privacy lost the same three phrases (its "Last updated" is 2026-12-15); nothing else in the privacy policy moved.
+- **Left as they were, on purpose (not in C-0079):** sentences that describe the method against the IRS Audit Techniques Guide in full words (home FAQ, two journal posts, `llms.txt`), "built by tax and real estate professionals", the typical-result figures and turnaround promises. Each is Ethan's call.
+- **Not yet true:** the terms say an order is accepted by ticking a box on the order form; that box is not on the form yet (rcs-bridge open item). Section 1 names two ways to accept, the box or paying our invoice; an order paid on the form itself has neither until the box is added, so that box is the next step, not a nicety.
 
 ## 2026-10-15/16 — `/go/estimate`, the call-back form, Microsoft UET
 
