@@ -277,20 +277,15 @@
   force = true
 
 
-# Internal quick-quote tool: RETIRED 2026-12-16 (the owner: "Let's replace / retire instead"). The page and its
-# encrypted payload are gone; the old address lands on the quote desk. The fee lookup is a bridge lever
-# (RUN | feeFor price=... improvements=... units=...). The noindex header below stays for the old address.
+# Internal quick-quote tool: RETIRED 2026-12-16 (the owner: "Let's replace / retire instead"). The calculator and
+# its encrypted payload are gone. qq-x7k4.html is now a stub with no figures that sends the visitor to the quote
+# desk; it is kept, and served at the old address, because the scheduled site-freshness check compares that file
+# on main with the served page. The fee lookup is a bridge lever (RUN | feeFor price=... improvements=... units=...).
 [[redirects]]
   from = "/qq-x7k4"
-  to = "/qd-h4m9"
-  status = 302
-  force = true
-
-[[redirects]]
-  from = "/qq-x7k4.html"
-  to = "/qd-h4m9"
-  status = 302
-  force = true
+  to = "/qq-x7k4.html"
+  status = 200
+  force = false
 
 [[headers]]
   for = "/qq-x7k4*"

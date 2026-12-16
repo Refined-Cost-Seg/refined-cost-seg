@@ -416,9 +416,10 @@ SUPERSEDES the "Cloud publishing + Make prune" Make paragraph and the Aug-26 for
 
 ## `/qq-x7k4` is encrypted, not hidden (2026-09-06, review #3)
 
-> **RETIRED 2026-12-16 (the owner: "Let's replace / retire instead").** `qq-x7k4.html` and `tools/qq-encrypt.mjs`
-> are deleted; `/qq-x7k4` and `/qq-x7k4.html` answer with a 302 to the quote desk `/qd-h4m9` (`netlify.toml`), and
-> the `Disallow` lines stay in `robots.txt`. What replaced it: the quote desk records what a quote was priced on,
+> **RETIRED 2026-12-16 (the owner: "Let's replace / retire instead").** The calculator, its encrypted payload and
+> `tools/qq-encrypt.mjs` are deleted. `qq-x7k4.html` is a stub with no figures that sends the visitor to the quote
+> desk `/qd-h4m9`; **keep the stub**: the scheduled site-freshness check compares that file on `main` with the page
+> served at `/qq-x7k4`, and a missing file would read as a stale site. The `Disallow` lines stay in `robots.txt`. What replaced it: the quote desk records what a quote was priced on,
 > and the bridge lever `RUN | feeFor price=… improvements=… units=…` reads what the fee formula gives (on purchase
 > price plus improvements). The ciphertext is still in this repo's git history: it opens only with the access
 > code, which was never committed. The section below is history; none of its steps apply any more.
@@ -468,7 +469,7 @@ lives in the bridge repo's `src/Nurture.js` and on the order form). What that me
 - **`/qd-h4m9` (quote desk):** each study has an optional "Improvements in the study" box. It is sent to the
   bridge with the quote and recorded beside it; the quoter still types the price.
 - **`/qq-x7k4` (quick quote): retired 2026-12-16** rather than re-encrypted with an improvements box (the
-  owner's decision). The address lands on the quote desk; the fee lookup is the bridge lever
+  owner's decision). The address is a stub that sends the visitor to the quote desk; the fee lookup is the bridge lever
   `RUN | feeFor price=… improvements=… units=…`.
 - No public page shows a fee, so nothing else here moves.
 
