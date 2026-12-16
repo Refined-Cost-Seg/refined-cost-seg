@@ -1,6 +1,7 @@
 # Refined Cost Segregation — robots.txt
 #
-# /qq-x7k4, /pa-r7w2 and /qd-h4m9 are internal tools. Both carry noindex + X-Robots-Tag
+# /pa-r7w2 and /qd-h4m9 are internal tools (/qq-x7k4 was one until it was retired 2026-12-16;
+# its Disallow lines stay). Both carry noindex + X-Robots-Tag
 # already, but noindex only stops indexing — it does not stop fetching or
 # model ingestion.
 # The Disallow has to be repeated in EVERY group below: a crawler that matches
