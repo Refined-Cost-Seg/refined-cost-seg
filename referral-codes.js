@@ -21,6 +21,7 @@
    in qq-x7k4.html) and this lane is a separate high-entropy code that is not
    typed by hand. Never merge them again, and never rotate one expecting the
    other to follow.
+   2026-12-16: the /qq-x7k4 page was retired (its address lands on the quote desk).
 
    2026-09-25: `flat: <dollars>` = flat-price lane. The page prefills the
    hidden radio flatPrice403=<dollars> and presets Audit Support to None; the

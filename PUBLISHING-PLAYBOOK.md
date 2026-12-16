@@ -183,8 +183,9 @@ Architecture (do not re-litigate — two days of debugging proved each point):
 - Intentional test bypass: the admin referral code (prefix `RCS-ADMIN-`; the
   code itself lives in Drive > Workflows > 02_ADMIN_KEY.md, never in this repo)
   hides the payment field for free end-to-end test submissions. Keep it; rotate
-  if leaked. It is ALSO the decryption key for /qq-x7k4 (see the 2026-09-06
-  entry below), so never write it into a file, a PR, or a chat.
+  if leaked. Never write it into a file, a PR, or a chat. (Until 2026-09-14 it
+  doubled as the access code of the quick quote /qq-x7k4; that page was retired
+  2026-12-16.)
   It is entered in the SITE code box like any code (it lives in referral-codes.js
   as an admin entry, pct 0): the page shows the neutral "Code accepted" banner
   (see the lane-labels bullet below) and prefills testMode=Yes into the hidden
@@ -415,6 +416,13 @@ SUPERSEDES the "Cloud publishing + Make prune" Make paragraph and the Aug-26 for
 
 ## `/qq-x7k4` is encrypted, not hidden (2026-09-06, review #3)
 
+> **RETIRED 2026-12-16 (the owner: "Let's replace / retire instead").** `qq-x7k4.html` and `tools/qq-encrypt.mjs`
+> are deleted; `/qq-x7k4` and `/qq-x7k4.html` answer with a 302 to the quote desk `/qd-h4m9` (`netlify.toml`), and
+> the `Disallow` lines stay in `robots.txt`. What replaced it: the quote desk records what a quote was priced on,
+> and the bridge lever `RUN | feeFor price=… improvements=… units=…` reads what the fee formula gives (on purchase
+> price plus improvements). The ciphertext is still in this repo's git history: it opens only with the access
+> code, which was never committed. The section below is history; none of its steps apply any more.
+
 A `hidden` div is not an access gate: the response body still carried every byte.
 The page shipped the whole fee formula, both Audit Support prices and a live
 stackable referral code to anyone who fetched the URL or opened the file on
@@ -459,10 +467,9 @@ lives in the bridge repo's `src/Nurture.js` and on the order form). What that me
 
 - **`/qd-h4m9` (quote desk):** each study has an optional "Improvements in the study" box. It is sent to the
   bridge with the quote and recorded beside it; the quoter still types the price.
-- **`/qq-x7k4` (quick quote): NOT yet updated.** Its payload still computes on the purchase price alone. Adding
-  an improvements box means editing the local plaintext payload and re-encrypting it with the two lines above,
-  and both the plaintext and the access code are the owner's. Until then, add the improvement dollars to the
-  purchase price box by hand: the result is the same number.
+- **`/qq-x7k4` (quick quote): retired 2026-12-16** rather than re-encrypted with an improvements box (the
+  owner's decision). The address lands on the quote desk; the fee lookup is the bridge lever
+  `RUN | feeFor price=… improvements=… units=…`.
 - No public page shows a fee, so nothing else here moves.
 
 ## 2026-09-28/29 — paid-ads landing pages and the refund sentence
