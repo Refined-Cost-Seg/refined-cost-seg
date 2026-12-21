@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "as_of": "December 2026",
+ "items": [
+  {
+   "kind": "total",
+   "big": "$385,000+",
+   "label": "reclassified",
+   "text": "to 5- and 15-year property across our 11 most recent studies"
+  },
+  {
+   "kind": "total",
+   "big": "$35,000",
+   "label": "average",
+   "text": "reclassified per study, across our 11 most recent"
+  },
+  {
+   "kind": "total",
+   "big": "6",
+   "label": "business days",
+   "text": "median, from questionnaire to delivered study"
+  },
+  {
+   "kind": "total",
+   "big": "7 of 11",
+   "label": "recent studies",
+   "text": "delivered within 7 business days"
+  },
+  {
+   "kind": "total",
+   "big": "10 / 10",
+   "label": "client rating",
+   "text": "average across 3 post-delivery surveys"
+  }
+ ]
+}

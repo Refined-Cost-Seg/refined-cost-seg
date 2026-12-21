@@ -1,0 +1,31 @@
+/* ═══ RECENT STUDIES REEL (2026-12-21) ═══ the scrolling band under the hero; highlights.js fills it.
+   Its own file, loaded by the home page only: styles.css is cached for an hour and shared by every page. */
+.rcs-embed .rcs-reel { background: var(--navy); color: var(--paper); padding: 1.1rem 0 1rem; border-top: 1px solid var(--navy-2); border-bottom: 1px solid var(--navy-2); overflow: hidden; }
+.rcs-embed .rcs-reel[hidden] { display: none; }
+.rcs-embed .reel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 1320px; margin: 0 auto 0.85rem; padding: 0 clamp(1.25rem, 3.5vw, 3rem); }
+.rcs-embed .reel-title { display: inline-flex; align-items: center; gap: 0.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-light); font-weight: 500; }
+.rcs-embed .reel-title .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sage-light); animation: reel-pulse 2.4s ease-in-out infinite; }
+.rcs-embed .reel-pause { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper); background: transparent; border: 1px solid rgba(250,249,245,0.45); border-radius: 999px; padding: 0.45rem 0.9rem; min-height: 28px; }
+.rcs-embed .reel-pause:hover { background: rgba(250,249,245,0.12); }
+.rcs-embed .reel-pause:focus-visible, .rcs-embed .reel-viewport:focus-visible { outline: 2px solid var(--sage-light); outline-offset: 3px; }
+.rcs-embed .reel-viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.rcs-embed .reel-track { display: flex; width: max-content; align-items: stretch; animation: reel-scroll 60s linear infinite; will-change: transform; }
+/* Stops under the pointer, while the strip itself has keyboard focus, and on Pause. Not on focus anywhere in the band: the Pause button keeps focus after a click, and Play would then do nothing. */
+.rcs-embed .reel-viewport:hover .reel-track, .rcs-embed .reel-viewport:focus .reel-track, .rcs-embed .rcs-reel.reel-paused .reel-track { animation-play-state: paused; }
+.rcs-embed .reel-item { display: flex; flex-direction: column; justify-content: center; gap: 0.2rem; flex: none; max-width: 21rem; padding: 0.35rem 2.25rem; border-right: 1px solid rgba(250,249,245,0.16); }
+.rcs-embed .reel-line { display: flex; align-items: baseline; gap: 0.55rem; white-space: nowrap; }
+.rcs-embed .reel-big { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.6rem, 2.4vw, 2.1rem); font-weight: 500; line-height: 1; letter-spacing: -0.02em; color: #fff; font-variation-settings: "wdth" 90; }
+.rcs-embed .reel-label { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-light); font-weight: 500; }
+.rcs-embed .reel-text { font-size: 0.88rem; line-height: 1.35; color: rgba(250,249,245,0.86); }
+.rcs-embed .reel-tag, .rcs-embed .reel-more { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,249,245,0.72); }
+.rcs-embed .reel-note { max-width: 1320px; margin: 0.85rem auto 0; padding: 0 clamp(1.25rem, 3.5vw, 3rem); font-size: 0.74rem; color: rgba(250,249,245,0.72); }
+@keyframes reel-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes reel-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+/* No motion asked for: a still list the visitor scrolls sideways. (The site-wide rule above would otherwise snap the strip to its end.) */
+.rcs-embed .rcs-reel.reel-still .reel-track { animation: none !important; transform: none !important; }
+.rcs-embed .rcs-reel.reel-still .reel-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rcs-embed .reel-track { animation: none !important; transform: none !important; }
+  .rcs-embed .reel-title .dot { animation: none !important; }
+}
+@media screen and (max-width: 767px) { .rcs-embed .reel-item { max-width: 16.5rem; padding: 0.3rem 1.4rem; } }
