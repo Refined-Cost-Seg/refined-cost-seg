@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/highlights.css">
 <link rel="canonical" href="https://www.refinedcostseg.com/">
 
 <!-- Open Graph -->
@@ -86,6 +87,20 @@
         </aside>
       </div>
     </div>
+  </section>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━ RECENT STUDIES REEL ━━━━━━━━━━━━━━━━━━━━━━━
+       Filled by /highlights.js from /assets/highlights.json, which our intake system writes from delivered
+       studies (anonymous totals; never a name or an address). Hidden until there is something to show. -->
+  <section class="rcs-reel" id="rcs-reel" aria-label="Results from our recent studies" hidden>
+    <div class="reel-head">
+      <p class="reel-title"><span class="dot" aria-hidden="true"></span>From our recent studies</p>
+      <button type="button" class="reel-pause" aria-pressed="false">Pause</button>
+    </div>
+    <div class="reel-viewport" tabindex="0" role="group" aria-label="Recent study results. Scrolls sideways; focus or hover pauses it.">
+      <ul class="reel-track"></ul>
+    </div>
+    <p class="reel-note">Figures from studies we delivered<span class="reel-asof"></span>. Every property is different; yours may be higher or lower.</p>
   </section>
 
   <!-- ━━━━━━━━━━━━━━━━━━━━━━━ PROCESS ━━━━━━━━━━━━━━━━━━━━━━━ -->
@@ -663,5 +678,6 @@
 
 </div>
 <script src="script.js"></script>
+<script src="/highlights.js" defer></script>
 </body>
 </html>
