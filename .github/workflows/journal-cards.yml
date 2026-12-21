@@ -1,0 +1,35 @@
+# Makes the title card for each new journal post (assets/journal-cards/<slug>.jpg).
+# The Google Business Profile auto-poster attaches that card to its post.
+name: Journal cards
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "journal/*.html"
+      - "scripts/journal_cards.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: journal-cards
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: python3 scripts/journal_cards.py
+      - name: Commit new cards
+        run: |
+          git config user.name "rcs-cards"
+          git config user.email "admin@refinedcostseg.com"
+          git add -A assets/journal-cards
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "chore: journal title cards"
+          git pull --rebase origin main
+          git push
