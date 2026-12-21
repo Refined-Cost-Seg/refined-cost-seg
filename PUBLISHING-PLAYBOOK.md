@@ -515,3 +515,9 @@ Ethan's decision: when a study fee is negotiated, mint ONE random code for that 
 5. Add a row to Drive `12_PARTNER_ROSTER.md` (serial, client, price, minted, expires). The code itself goes to Ethan in chat and nowhere else: not in this repo, not in a PR description, not in a doc.
 6. Tell Ethan the code and the link `https://www.refinedcostseg.com/invest?referralCode=<code>` (auto-applies).
 
+
+## 2026-12-21 — Google Business Profile link
+
+- The verified profile is `https://www.google.com/maps?cid=12504386252303572233` (owner login admin@refinedcostseg.com). It sits in the standard footer's Contact column as "Find us on Google" (after the phone number), in `sameAs` / `hasMap` on the homepage and `/milwaukee-cost-segregation` JSON-LD, and in `llms.txt`. New pages and posts copy the footer with this line in it.
+- The review request link (`https://g.page/r/CQkd1Z4LgYitEAI/review`) stays on `/feedback` only.
+- Do not embed reviews on the site yet (Ethan, 2026-12-21: too early at two reviews). No `aggregateRating` markup.
