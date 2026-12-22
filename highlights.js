@@ -1,10 +1,11 @@
 /* The "recent studies" reel on the home page (2026-12-21).
  *
  * Reads /assets/highlights.json and scrolls it. That file is written by our intake system (rcs-bridge,
- * src/Highlights.js) from delivered studies: anonymous totals, and, only if the owners turn it on, one
- * vague card a study (property type, state or region, decade built, floored figures). It never carries a
- * name, an address, a city or an exact dollar amount. Do not edit the JSON by hand: the next delivery
- * rewrites it. An empty or unreadable file leaves the banner hidden.
+ * src/Highlights.js) from delivered studies: anonymous totals, one vague card a featured study (a kind of
+ * property and a region that at least three clients share, banded figures) and, since 2026-12-22, a short
+ * quote from a public Google review with the reviewer's first name and last initial. It never carries a
+ * client's address, city or exact figure. Do not edit the JSON by hand: the next delivery rewrites it.
+ * An empty or unreadable file leaves the banner hidden.
  *
  * Accessibility: the strip moves, so it has a Pause button, stops on hover and on keyboard focus, and
  * does not move at all under prefers-reduced-motion (it becomes a list you can scroll sideways).
@@ -37,8 +38,8 @@
 
   /** One item of the file → one list item. Text only: nothing in the file is ever treated as markup. */
   function card(item) {
-    if (!item || (item.kind !== 'total' && item.kind !== 'study')) return null;
-    var big = str(item.big, 24), label = str(item.label, 40), text = str(item.text, 160);
+    if (!item || (item.kind !== 'total' && item.kind !== 'study' && item.kind !== 'review')) return null;
+    var big = str(item.big, 24), label = str(item.label, 40), text = str(item.text, item.kind === 'review' ? 220 : 160);
     if (!big || !text) return null;
     var li = el('li', 'reel-item reel-' + item.kind);
     var tag = item.kind === 'study' ? str(item.tag, 120) : '';
