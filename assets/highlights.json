@@ -12,6 +12,29 @@
   },
   {
    "kind": "study",
+   "big": "$40,000+",
+   "label": "reclassified",
+   "text": "to shorter-life property",
+   "more": [],
+   "tag": "Long-term rental in the Midwest"
+  },
+  {
+   "kind": "total",
+   "big": "$385,000+",
+   "label": "reclassified",
+   "text": "to 5- and 15-year property across our 11 most recent studies"
+  },
+  {
+   "kind": "review",
+   "big": "★★★★★",
+   "label": "Google review",
+   "text": "“Everything went very well. Very fast response back when i had questions.”",
+   "more": [
+    "Annie R."
+   ]
+  },
+  {
+   "kind": "study",
    "big": "$60,000+",
    "label": "reclassified",
    "text": "to shorter-life property",
@@ -19,12 +42,6 @@
     "Delivered within 5 business days"
    ],
    "tag": "Single-family home · Short-term rental"
-  },
-  {
-   "kind": "total",
-   "big": "$385,000+",
-   "label": "reclassified",
-   "text": "to 5- and 15-year property across our 11 most recent studies"
   },
   {
    "kind": "study",
@@ -37,18 +54,27 @@
    "tag": "Single-family home in the Midwest"
   },
   {
+   "kind": "total",
+   "big": "$35,000",
+   "label": "average",
+   "text": "reclassified per study, across our 11 most recent"
+  },
+  {
+   "kind": "review",
+   "big": "★★★★★",
+   "label": "Google review",
+   "text": "“Seamless process and very thorough summary for our tax advisor”",
+   "more": [
+    "Steve M."
+   ]
+  },
+  {
    "kind": "study",
    "big": "5",
    "label": "business days",
    "text": "or fewer, from questionnaire to delivered study",
    "more": [],
    "tag": "Single-family home in the Midwest"
-  },
-  {
-   "kind": "total",
-   "big": "$35,000",
-   "label": "average",
-   "text": "reclassified per study, across our 11 most recent"
   },
   {
    "kind": "study",
@@ -59,6 +85,21 @@
    "tag": "Long-term rental in the Midwest"
   },
   {
+   "kind": "total",
+   "big": "6",
+   "label": "business days",
+   "text": "median, from questionnaire to delivered study"
+  },
+  {
+   "kind": "review",
+   "big": "★★★★★",
+   "label": "Google review",
+   "text": "“Great in depth cost seg.”",
+   "more": [
+    "Tyler V."
+   ]
+  },
+  {
    "kind": "study",
    "big": "$50,000+",
    "label": "reclassified",
@@ -67,12 +108,6 @@
     "Delivered within 3 business days"
    ],
    "tag": "Long-term rental in the Midwest"
-  },
-  {
-   "kind": "total",
-   "big": "6",
-   "label": "business days",
-   "text": "median, from questionnaire to delivered study"
   },
   {
    "kind": "study",
