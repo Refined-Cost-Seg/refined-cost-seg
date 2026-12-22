@@ -3,10 +3,46 @@
  "as_of": "December 2026",
  "items": [
   {
+   "kind": "study",
+   "big": "5",
+   "label": "business days",
+   "text": "or fewer, from questionnaire to delivered study",
+   "more": [],
+   "tag": "Single-family home · Long-term rental"
+  },
+  {
+   "kind": "study",
+   "big": "$60,000+",
+   "label": "reclassified",
+   "text": "to shorter-life property",
+   "more": [
+    "Delivered within 5 business days"
+   ],
+   "tag": "Single-family home · Short-term rental"
+  },
+  {
    "kind": "total",
    "big": "$385,000+",
    "label": "reclassified",
    "text": "to 5- and 15-year property across our 11 most recent studies"
+  },
+  {
+   "kind": "study",
+   "big": "15%+",
+   "label": "reclassified",
+   "text": "to shorter-life property, more than $50,000",
+   "more": [
+    "Delivered within 5 business days"
+   ],
+   "tag": "Single-family home in the Midwest"
+  },
+  {
+   "kind": "study",
+   "big": "5",
+   "label": "business days",
+   "text": "or fewer, from questionnaire to delivered study",
+   "more": [],
+   "tag": "Single-family home in the Midwest"
   },
   {
    "kind": "total",
@@ -15,10 +51,38 @@
    "text": "reclassified per study, across our 11 most recent"
   },
   {
+   "kind": "study",
+   "big": "7",
+   "label": "business days",
+   "text": "or fewer, from questionnaire to delivered study",
+   "more": [],
+   "tag": "Long-term rental in the Midwest"
+  },
+  {
+   "kind": "study",
+   "big": "$50,000+",
+   "label": "reclassified",
+   "text": "to shorter-life property",
+   "more": [
+    "Delivered within 3 business days"
+   ],
+   "tag": "Long-term rental in the Midwest"
+  },
+  {
    "kind": "total",
    "big": "6",
    "label": "business days",
    "text": "median, from questionnaire to delivered study"
+  },
+  {
+   "kind": "study",
+   "big": "15%+",
+   "label": "reclassified",
+   "text": "to shorter-life property, more than $30,000",
+   "more": [
+    "Delivered within 7 business days"
+   ],
+   "tag": "Long-term rental in the Midwest"
   },
   {
    "kind": "total",
