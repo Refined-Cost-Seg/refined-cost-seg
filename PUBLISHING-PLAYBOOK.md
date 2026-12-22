@@ -536,3 +536,12 @@ Ethan's decision: when a study fee is negotiated, mint ONE random code for that 
 ## 2026-12-22 — Privacy: emails to a client's tax advisor
 
 "How we use it" gained one paragraph: a CPA or tax advisor the client names, with the client's yes to keeping them updated, may also be emailed about working with us (the bridge's `CpaDrip.gs` series). It promises that those emails never name the client, the property or the study. "Only to deliver" became "To deliver". Decision: Ethan, 2026-12-22, "Add it to privacy page". Change the bridge before this wording if that promise ever stops being true.
+
+## 2026-12-22 — Quote desk: the Commercial tab
+
+`/qd-h4m9` has two tabs, Residential (the desk as it was) and Commercial (a commercial or mixed-use building). The Commercial tab holds **no fee, no rule and no figure**: it sends what was typed to the bridge (`rcs-bridge` `src/Commercial.js`) and shows the triage the bridge answers with (Take it / Gene decides / Pass, the reasons, the building's life, the fee, what to ask). Keep it that way: pricing is never on the public site, and this page is public to anyone who has the address.
+
+- **The bridge decides whether an invoice can go out.** `COMMERCIAL_QUOTES_MODE` is `preview` until the commercial Study Terms are approved and published: the tab triages and prices, the Send section stays hidden, and nothing is saved. `off` hides the tab. `send` shows the Send section.
+- **The screened benefit is shown in an amber box marked internal.** It is for the quoter only. Never copy it into a note, an invoice or an email.
+- **A commercial quote in Recent quotes** has no Save and send buttons (a commercial study has no questionnaire link); once paid it shows three buttons for the site visit: to book, booked, done.
+- The commercial terms page does not exist yet. When it is written it is legal text: the owners' written decision, recorded here, like `/terms`.
