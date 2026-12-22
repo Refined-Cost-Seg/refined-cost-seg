@@ -12,7 +12,7 @@
 .rcs-embed .reel-track { display: flex; width: max-content; align-items: stretch; animation: reel-scroll 60s linear infinite; will-change: transform; }
 /* Stops under the pointer, while the strip itself has keyboard focus, and on Pause. Not on focus anywhere in the band: the Pause button keeps focus after a click, and Play would then do nothing. */
 .rcs-embed .reel-viewport:hover .reel-track, .rcs-embed .reel-viewport:focus .reel-track, .rcs-embed .rcs-reel.reel-paused .reel-track { animation-play-state: paused; }
-.rcs-embed .reel-item { display: flex; flex-direction: column; justify-content: center; gap: 0.2rem; flex: none; max-width: 21rem; padding: 0.35rem 2.25rem; border-right: 1px solid rgba(250,249,245,0.16); }
+.rcs-embed .reel-item { display: flex; flex-direction: column; justify-content: flex-start; gap: 0.2rem; flex: none; max-width: 21rem; padding: 0.35rem 2.25rem; border-right: 1px solid rgba(250,249,245,0.16); }
 .rcs-embed .reel-line { display: flex; align-items: baseline; gap: 0.55rem; white-space: nowrap; }
 .rcs-embed .reel-big { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.6rem, 2.4vw, 2.1rem); font-weight: 500; line-height: 1; letter-spacing: -0.02em; color: #fff; font-variation-settings: "wdth" 90; }
 .rcs-embed .reel-label { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-light); font-weight: 500; }
