@@ -10,7 +10,10 @@
      lead(s) are created; packs of N studies become N single-use study credits whose questionnaire links go out
      when the invoice is paid. This page holds no secret: the endpoint is kept in this browser's localStorage, the
      passphrase only in memory while the tab is open. Every check - passphrase, rate limits, the invoice, the
-     credits - is enforced in the bridge (rcs-bridge src/Quotes.js), not here. -->
+     credits - is enforced in the bridge (rcs-bridge src/Quotes.js), not here.
+     THE COMMERCIAL TAB (2026-12-22): a commercial or mixed-use building. This page holds no fee and no rule: it sends
+     what was typed to the bridge (src/Commercial.js) and shows the triage it answers with. Whether an invoice may go
+     out at all (preview / send), who may send it, and the fee are the bridge's. -->
 <style>
   :root{--navy:#1B2A3E;--paper:#FAF9F5;--sage:#5F7239;--line:#E8E5D9;--muted:#5B6570;--red:#8C2F2F;--amber:#9A6B12}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -46,6 +49,18 @@
   code{font-family:ui-monospace,Menlo,monospace;font-size:.82rem}
   a{color:var(--sage)}
   .hide{display:none}
+  .tabs{display:flex;gap:.5rem;margin:1.4rem 0 0}
+  .tabs.hide{display:none}
+  .row.sel>*{min-width:180px}
+  .tabs button{flex:1;background:#fff;color:var(--navy)}
+  .tabs button[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
+  .verdict{font-size:1.15rem;font-weight:700}
+  .verdict.take{color:var(--sage)}.verdict.gene{color:var(--amber)}.verdict.pass{color:var(--red)}
+  .tri ul{margin:.3rem 0 .2rem 1.1rem;font-size:.9rem}
+  .tri h3{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.8rem}
+  .internal{border:1.5px solid var(--amber);border-radius:10px;padding:.5rem .7rem;margin-top:.8rem;font-size:.85rem;background:#FBF4E2}
+  fieldset{border:0;margin-top:.9rem}
+  legend{font-size:.76rem;font-weight:600;color:var(--muted);letter-spacing:.03em;padding:0}
 </style>
 </head>
 <body>
@@ -60,6 +75,89 @@
   <button class="ghost small" id="connect" type="button">Connect</button>
   <p class="msg" id="setupMsg" role="status" aria-live="polite"></p>
 </div>
+
+<div class="tabs hide" id="tabs" role="group" aria-label="Kind of quote">
+  <button type="button" id="tabRes" aria-pressed="true">Residential</button>
+  <button type="button" id="tabCom" aria-pressed="false">Commercial</button>
+</div>
+
+<form id="cf" class="hide" autocomplete="off">
+  <h2>Commercial or mixed-use building</h2>
+  <p class="msg warn" id="cmode" role="status"></p>
+  <label for="cby">Quoted by</label>
+  <select id="cby"></select>
+  <div class="row">
+    <div><label for="cfirst">Client first name</label><input id="cfirst" type="text"></div>
+    <div><label for="clast">Last name</label><input id="clast" type="text"></div>
+  </div>
+  <div class="row">
+    <div><label for="cemail">Client email</label><input id="cemail" type="email"></div>
+    <div><label for="cphone">Phone</label><input id="cphone" type="tel"></div>
+  </div>
+  <p class="hint">The email is needed to send an invoice, not to triage.</p>
+  <label for="caddr">Property street address</label>
+  <input id="caddr" type="text">
+  <div class="row">
+    <div><label for="ccity">City</label><input id="ccity" type="text"></div>
+    <div><label for="cstate">State</label><input id="cstate" type="text" maxlength="2"></div>
+    <div><label for="czip">ZIP</label><input id="czip" type="text" inputmode="numeric"></div>
+  </div>
+
+  <label for="ckind">Kind of building *</label>
+  <select id="ckind" data-t></select>
+  <div class="row">
+    <div><label for="cprice">Purchase price ($) *</label><input id="cprice" data-t type="text" inputmode="decimal"></div>
+    <div><label for="cimp">Improvements ($)</label><input id="cimp" data-t type="text" inputmode="decimal" placeholder="0"></div>
+  </div>
+  <div class="row">
+    <div><label for="cland">Land %</label><input id="cland" data-t type="text" inputmode="decimal"></div>
+    <div><label for="crate">Client's tax rate %</label><input id="crate" data-t type="text" inputmode="decimal"></div>
+  </div>
+  <p class="hint">Land and tax rate are used only to screen the benefit, and only when the contract is new.</p>
+  <div class="row">
+    <div><label for="cunits">Apartment units</label><input id="cunits" data-t type="text" inputmode="numeric" placeholder="0"></div>
+    <div><label for="cten">Commercial spaces</label><input id="cten" data-t type="text" inputmode="numeric" placeholder="0"></div>
+    <div><label for="csqft">Building sq ft</label><input id="csqft" data-t type="text" inputmode="numeric" placeholder="0"></div>
+  </div>
+  <div class="row sel">
+    <div><label for="cshare">Rent from dwelling units</label>
+      <select id="cshare" data-t><option value="unk">Not known</option><option value="over">80% or more</option><option value="under">Under 80%</option></select></div>
+    <div><label for="ccon">Purchase contract</label>
+      <select id="ccon" data-t><option value="unk">Date not known</option><option value="new">New (100% bonus applies)</option><option value="old">Old (before 100% bonus)</option></select></div>
+    <div><label for="cti">Who paid for the build-out</label>
+      <select id="cti" data-t><option value="unk">Not known</option><option value="own">The owner</option><option value="mix">A tenant paid some</option></select></div>
+  </div>
+  <fieldset>
+    <legend>In hand</legend>
+    <label class="check"><input type="checkbox" id="cclose" data-t><span>Closing statement</span></label>
+    <label class="check"><input type="checkbox" id="cinv" data-t><span>Invoices for the improvements</span></label>
+    <label class="check"><input type="checkbox" id="cpics" data-t><span>Access for the site visit, tenant spaces included</span></label>
+    <label class="check"><input type="checkbox" id="cdisc" data-t><span>Apply the 10% discount</span></label>
+  </fieldset>
+
+  <button type="button" class="wide ghost" id="ctriage">Triage</button>
+  <div class="box tri hide" id="ctri" aria-live="polite"></div>
+
+  <div id="csend" class="hide">
+    <div class="row">
+      <div><label for="caudit">Audit Support</label><select id="caudit"><option>None</option><option>Basic</option></select></div>
+      <div><label for="cauditUsd">Audit Support $</label><input id="cauditUsd" type="text" inputmode="decimal" placeholder="0"></div>
+      <div><label for="cdue">Invoice due in (days)</label><input id="cdue" type="number" min="1" max="30" value="7"></div>
+    </div>
+    <label for="creferral">Referral source</label>
+    <input id="creferral" type="text" list="refs" placeholder="Who sent them (optional)">
+    <label for="cnote">Personal note (shows on the invoice)</label>
+    <textarea id="cnote" maxlength="500" placeholder="Optional"></textarea>
+    <label for="cfee">Fee typed over the triage ($) — the reviewer only</label>
+    <input id="cfee" type="text" inputmode="decimal" placeholder="Leave blank to invoice the triage's fee">
+    <div id="cpassWrap" class="hide">
+      <label for="cpass">Why this Pass is taken anyway — the reviewer only *</label>
+      <textarea id="cpass" maxlength="200"></textarea>
+    </div>
+    <button type="submit" class="wide" id="cgo">Send invoice</button>
+  </div>
+  <p class="msg" id="cmsg" role="status" aria-live="polite"></p>
+</form>
 
 <form id="f" class="hide" autocomplete="off">
   <h2>New quote</h2>
@@ -156,6 +254,7 @@
       $('refs').innerHTML = (d.referrals || []).map(function(r){ return '<option value="' + esc(r) + '">'; }).join('');
       $('secret').value = '';
       $('setup').classList.add('hide'); $('f').classList.remove('hide'); $('recentWrap').classList.remove('hide');
+      setupCommercial(d);
       if (!d.stripe_ready) say($('msg'), 'Stripe is not connected yet (STRIPE_INVOICE_KEY) — quotes will be refused until it is.', 'warn');
       drawProps(); recalc(); loadRecent();
     }).catch(function(e){ secret = ''; say($('setupMsg'), e.message, 'err'); });
@@ -237,11 +336,15 @@
     return '<div class="q"><div class="h"><span>' + esc(q.client || q.email) + ' · ' + esc(q.total) + (q.studies > 1 ? ' · ' + q.studies + '-pack' : '') + '</span>' +
       '<span class="chip ' + esc(q.status) + '">' + esc(q.status) + '</span></div>' +
       '<div class="hint">' + esc(q.quote_id) + ' · ' + esc(String(q.created_at).slice(0, 10)) + ' · ' + esc(q.quoted_by) +
+      (q.line === 'commercial' ? ' · COMMERCIAL ' + esc(q.kind) + ' · ' + esc(q.verdict) + ' · life ' + esc(q.life) + ' · site visit: ' + esc(q.visit_status || 'not yet') : '') +
       (q.invoice_url ? ' · <a href="' + esc(q.invoice_url) + '" target="_blank" rel="noopener">invoice</a>' : '') + (q.cc ? ' · copy to ' + esc(q.cc) + (q.cc_on_paid ? ' (+ questionnaire link and payment note)' : ' (invoice only)') : '') + (q.error ? ' · ' + esc(q.error) : '') + '</div>' +
-      q.credits.map(drawCredit).join('') + '</div>';
+      (q.line === 'commercial' && q.status === 'paid' ? '<div>' + ['to book', 'booked', 'done'].map(function(v){
+        return '<button class="small' + (q.visit_status === v ? '' : ' ghost') + '" data-visit="' + esc(v) + '" data-q="' + esc(q.quote_id) + '">Visit ' + esc(v) + '</button>'; }).join('') + '</div>' : '') +
+      q.credits.map(function(c){ return drawCredit(c, q.line === 'commercial'); }).join('') + '</div>';
   }
-  function drawCredit(c){
-    var editable = c.status === 'unpaid' || c.status === 'open' || c.status === 'sent';
+  function drawCredit(c, commercial){
+    /* A commercial credit has no questionnaire: nothing to save and send. The bridge refuses it too. */
+    var editable = !commercial && (c.status === 'unpaid' || c.status === 'open' || c.status === 'sent');
     var fields = editable ? '<div class="row" data-c="' + esc(c.credit_id) + '">' +
       '<div><input data-k="address_line1" placeholder="Street" value="' + esc(c.address_line1) + '"></div>' +
       '<div><input data-k="city" placeholder="City" value="' + esc(c.city) + '"></div>' +
@@ -255,6 +358,15 @@
       (c.step1_sid ? ' · Step-1 ' + esc(c.step1_sid) : '') + (c.link_sent_at ? ' · link ' + esc(String(c.link_sent_at).slice(0, 10)) : '') + '</div>' + fields + '</div>';
   }
   $('recent').addEventListener('click', function(e){
+    var v = e.target.closest('button[data-visit]');
+    if (v) {
+      v.disabled = true;
+      call({ action: 'quoteCommercialVisit', quote_id: v.getAttribute('data-q'), visit_status: v.getAttribute('data-visit') }).then(function(d){
+        if (!d.ok) throw new Error(d.error || 'Refused.');
+        loadRecent();
+      }).catch(function(err){ v.disabled = false; window.alert(err.message); });
+      return;
+    }
     var b = e.target.closest('button[data-act]'); if (!b) return;
     var id = b.getAttribute('data-id'), act = b.getAttribute('data-act');
     if (act === 'creditVoid' && !window.confirm('Void ' + id + '? A link already sent for it will be held.')) return;
@@ -272,6 +384,83 @@
     }).catch(function(err){ b.disabled = false; window.alert(err.message); });
   });
   $('refresh').addEventListener('click', loadRecent);
+
+  /* ---------------------------------------------------------------- the Commercial tab */
+  var cmode = 'off', triaged = null;
+  function showTab(com){
+    $('tabRes').setAttribute('aria-pressed', com ? 'false' : 'true'); $('tabCom').setAttribute('aria-pressed', com ? 'true' : 'false');
+    $('f').classList.toggle('hide', com); $('cf').classList.toggle('hide', !com);
+  }
+  $('tabRes').addEventListener('click', function(){ showTab(false); });
+  $('tabCom').addEventListener('click', function(){ showTab(true); });
+
+  function setupCommercial(d){
+    var c = d.commercial || { mode: 'off' };
+    cmode = c.mode || 'off';
+    if (cmode === 'off' || !c.kinds) return;                       /* the tab stays hidden */
+    $('tabs').classList.remove('hide');
+    $('cby').innerHTML = $('by').innerHTML;
+    $('ckind').innerHTML = '<option value="">Pick one</option>' + Object.keys(c.kinds).map(function(k){ return '<option value="' + esc(k) + '">' + esc(c.kinds[k]) + '</option>'; }).join('');
+    say($('cmode'), cmode === 'send' ? (c.terms_ready ? '' : 'The commercial terms page is not set in the bridge yet, so no invoice can be sent.')
+      : 'Preview: this tab triages and prices. No invoice is sent until the commercial Study Terms are approved and published.', 'warn');
+  }
+
+  function commercialAnswers(){
+    return { kind: $('ckind').value, price: $('cprice').value, imp: $('cimp').value, land: $('cland').value, rate: $('crate').value,
+      units: $('cunits').value, ten: $('cten').value, sqft: $('csqft').value, share: $('cshare').value, con: $('ccon').value, ti: $('cti').value,
+      close: $('cclose').checked, inv: $('cinv').checked, pics: $('cpics').checked, disc: $('cdisc').checked };
+  }
+  function list(title, items){
+    return items && items.length ? '<h3>' + esc(title) + '</h3><ul>' + items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
+  }
+  function drawTriage(t){
+    var cls = t.verdict === 'Take it' ? 'take' : t.verdict === 'Pass' ? 'pass' : 'gene';
+    var i = t.internal || {};
+    $('ctri').innerHTML = '<p class="verdict ' + cls + '">' + esc(t.verdict) + '</p>' +
+      '<p>' + esc(t.kind_label) + ' · price plus improvements ' + esc(t.total_text) + '</p>' +
+      '<p><strong>Fee: ' + esc(t.fee_text || 'none from the triage') + '</strong> · Building life: ' + esc(t.life) + '</p>' +
+      list('Why it is a pass', t.pass) + list('Ask or decide first', t.ask) + list('Notes', t.ok_notes) +
+      (i.screened_benefit != null ? '<p class="internal"><strong>Internal only. Never say or send this to a client.</strong> Screened benefit ' +
+        esc(i.screened_benefit_text) + ', ' + esc(i.multiple) + ' times the fee.</p>' : '');
+    $('ctri').classList.remove('hide');
+    $('cpassWrap').classList.toggle('hide', t.verdict !== 'Pass');
+    $('csend').classList.toggle('hide', cmode !== 'send');
+  }
+  /* An answer changed: what is on screen no longer describes it. */
+  function stale(){ triaged = null; $('ctri').classList.add('hide'); $('csend').classList.add('hide'); say($('cmsg'), ''); }
+  Array.prototype.forEach.call(document.querySelectorAll('#cf [data-t]'), function(x){ x.addEventListener('input', stale); x.addEventListener('change', stale); });
+
+  $('ctriage').addEventListener('click', function(){
+    $('ctriage').disabled = true; say($('cmsg'), 'Asking the bridge…');
+    call({ action: 'quoteCommercialTriage', commercial: commercialAnswers() }).then(function(d){
+      $('ctriage').disabled = false;
+      if (!d.ok) throw new Error(d.error || 'Refused.');
+      cmode = d.mode || cmode; triaged = d.triage; drawTriage(d.triage);
+      say($('cmsg'), cmode === 'send' ? '' : 'Preview: nothing was sent or saved.', 'warn');
+    }).catch(function(err){ $('ctriage').disabled = false; say($('cmsg'), String(err.message || err), 'err'); });
+  });
+  $('caudit').addEventListener('change', function(){ $('cauditUsd').value = meta && $('caudit').value !== 'None' ? meta.audit_prices[$('caudit').value] : ''; });
+
+  $('cf').addEventListener('submit', function(e){ e.preventDefault(); sendCommercial(false); });
+  function sendCommercial(confirmLarge){
+    if (!triaged) return say($('cmsg'), 'Triage first.', 'warn');
+    if (!$('cemail').value.trim()) return say($('cmsg'), 'The client email is needed to send an invoice.', 'err');
+    var body = { action: 'quoteCommercialCreate', quoted_by: $('cby').value, commercial: commercialAnswers(),
+      client: { first: $('cfirst').value, last: $('clast').value, email: $('cemail').value, phone: $('cphone').value },
+      property: { address_line1: $('caddr').value.trim(), city: $('ccity').value.trim(), state: $('cstate').value.trim(), zip: $('czip').value.trim() },
+      audit_support: $('caudit').value, audit_usd: $('cauditUsd').value, referral: $('creferral').value, note: $('cnote').value,
+      days_until_due: $('cdue').value, fee_override: $('cfee').value, pass_reason: $('cpass').value, confirm_large: confirmLarge };
+    $('cgo').disabled = true; say($('cmsg'), 'Creating the invoice in Stripe…');
+    call(body).then(function(d){
+      $('cgo').disabled = false;
+      if (!d.ok && d.needs_confirm) { if (window.confirm(d.error)) return sendCommercial(true); return say($('cmsg'), 'Not sent.', 'warn'); }
+      if (!d.ok) { if (d.triage) { triaged = d.triage; drawTriage(d.triage); } throw new Error(d.error || 'Refused.'); }
+      $('cf').reset(); stale();
+      say($('cmsg'), 'Sent: ' + d.quote_id + ' · ' + d.total + (d.warning ? ' — ' + d.warning : '') +
+        '. Stripe has emailed the invoice. No questionnaire link goes out for a commercial study: when it is paid you are told to book the site visit.', d.warning ? 'warn' : 'ok');
+      loadRecent();
+    }).catch(function(err){ $('cgo').disabled = false; say($('cmsg'), String(err.message || err), 'err'); });
+  }
 })();
 </script>
 </body>
