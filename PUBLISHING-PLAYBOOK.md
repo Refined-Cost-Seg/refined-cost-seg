@@ -531,3 +531,7 @@ Ethan's decision: when a study fee is negotiated, mint ONE random code for that 
 - **Wording rules that apply to the band:** "reclassified to 5- and 15-year property", never a savings or a tax figure; no fee; the note under it stays ("Every property is different; yours may be higher or lower."). No `aggregateRating` markup, and Google reviews are still not embedded (only a count, and only once three are on record).
 - **Accessibility:** the strip moves, so it keeps its Pause button, stops under the pointer and on keyboard focus, and under `prefers-reduced-motion` it is a still list scrolled sideways. Keep all three.
 - **Not on the ad landing pages** (`/go-*`) or `/invest`: those are test pages; add the band there only as its own decision.
+
+## 2026-12-22 — Privacy: emails to a client's tax advisor
+
+"How we use it" gained one paragraph: a CPA or tax advisor the client names, with the client's yes to keeping them updated, may also be emailed about working with us (the bridge's `CpaDrip.gs` series). It promises that those emails never name the client, the property or the study. "Only to deliver" became "To deliver". Decision: Ethan, 2026-12-22, "Add it to privacy page". Change the bridge before this wording if that promise ever stops being true.
