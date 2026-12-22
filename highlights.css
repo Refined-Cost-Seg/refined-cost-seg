@@ -18,6 +18,10 @@
 .rcs-embed .reel-label { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-light); font-weight: 500; }
 .rcs-embed .reel-text { font-size: 0.88rem; line-height: 1.35; color: rgba(250,249,245,0.86); }
 .rcs-embed .reel-tag, .rcs-embed .reel-more { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,249,245,0.72); }
+/* A Google review (2026-12-22): the stars where a figure would be, the quote, then who said it. */
+.rcs-embed .reel-review .reel-big { font-size: clamp(1.05rem, 1.5vw, 1.3rem); letter-spacing: 0.08em; color: var(--sage-light); line-height: 1.6; }
+.rcs-embed .reel-review .reel-text { font-style: italic; }
+.rcs-embed .reel-review .reel-more { color: rgba(250,249,245,0.86); }
 .rcs-embed .reel-note { max-width: 1320px; margin: 0.85rem auto 0; padding: 0 clamp(1.25rem, 3.5vw, 3rem); font-size: 0.74rem; color: rgba(250,249,245,0.72); }
 @keyframes reel-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes reel-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
