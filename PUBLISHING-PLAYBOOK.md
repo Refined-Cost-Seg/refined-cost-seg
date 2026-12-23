@@ -545,3 +545,9 @@ Ethan's decision: when a study fee is negotiated, mint ONE random code for that 
 - **The screened benefit is shown in an amber box marked internal.** It is for the quoter only. Never copy it into a note, an invoice or an email.
 - **A commercial quote in Recent quotes** has no Save and send buttons (a commercial study has no questionnaire link); once paid it shows three buttons for the site visit: to book, booked, done.
 - The commercial terms page does not exist yet. When it is written it is legal text: the owners' written decision, recorded here, like `/terms`.
+
+## 2026-12-23 — `/friend`: the 20–35% stat is gone
+
+The `/friend` hero stat read "20–35% of building basis is commonly reclassified". The eleven studies delivered through 2026-12-16 ran 5.3% to 19.3% of basis (median 11.3%; ledger tab `Study_Stats`), so the block now carries the wording already on `/root-river-realty` and `/magnolia-tax`: "It depends." with the drivers in the fine print; the passive-activity sentence stayed. Decision: Ethan, 2026-12-23, "Fix it". No typical-percentage claim goes back in a hero without his word (2026-12-22 rule, above).
+
+- **Still open the same day:** the estimator's three tiers (15/25/35%) and the three "Illustrative examples" cards on the home page (22/25/32%) wait in their own PR, because the estimator has to change in the same hour as the order form's q16 to q18 (they show the same figures); and about nineteen journal posts work their examples at 22% to 35%, each with its own arithmetic to redo.
