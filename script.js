@@ -61,31 +61,28 @@
 
   // ─── Savings estimator ───
   // Must agree with the order form. The form shows three tiers — Conservative,
-  // Balanced, Upper-Range — at 15/25/35% of (price − land) × marginal rate, and
-  // it is the number the client actually buys on, two clicks after this one.
-  // The old version used per-type ratios against a flat 80% basis, which put a
-  // fourth number in front of the same property. One method, one set of numbers.
-  var TIERS = { low: 0.15, mid: 0.25, high: 0.35 };
-  // 2026-10-29 (Eugene): the tiers are illustrative scenarios, not a quoted range. The
-  // page copy names the drivers instead (renovation, removable finishes, site work up;
-  // original hardwood/tile/plaster down) and promises a pre-estimate on pre-1970
-  // buildings with no recent renovation. Replace with measured rates after 10-20 studies.
-  // Renovation dollars are NOT the same asset mix as an acquisition and must not be
-  // pooled with it. A purchase basis is mostly structure; a renovation is mostly the
-  // things that reclassify - flooring, cabinetry, appliances, fixtures, site work - so
-  // published renovation studies land far higher than whole-building ones (commonly
-  // quoted at 50-70% against roughly 17-18% for an acquisition).
-  // The tiers are pinned to that band: Conservative deliberately BELOW its floor,
-  // Balanced at its midpoint, Upper-Range at its ceiling. Note the band comes from
-  // industry publications rather than our own completed studies - once enough studies
-  // are delivered, replace these with our measured reclass rates and delete this note.
-  // Two other reasons they are their own line and not added to the price:
-  //   - land. Land is never depreciated, but a renovation contains no land, so pushing
-  //     it through (price - land) would strip ~20% of it for nothing.
-  //   - timing. Each improvement is its own asset with its own placed-in-service date,
-  //     so a renovation finished now is 100% bonus-eligible on its own footing even
-  //     when the building it sits in was acquired before the bonus window reopened.
-  var RENO_TIERS = { low: 0.40, mid: 0.60, high: 0.70 };
+  // Balanced, Upper-Range — and it is the number the client actually buys on, two
+  // clicks after this one. One method, one set of numbers: change the form's q16 to
+  // q18 and this block in the same hour, never one without the other.
+  //
+  // 2026-12-23 (Ethan: "Fix it"): the tiers are MEASURED. They replace the 15/25/35%
+  // industry band (and the separate 40/60/70% on renovations) that the 2026-10-29 note
+  // said to replace "after 10-20 studies". Source: ledger tab Study_Stats, the eleven
+  // studies delivered through 2026-12-16. Share of depreciable basis reclassified,
+  // improvements included: 5.3, 8.1, 9.8, 10.0, 10.4, 11.3, 11.4, 11.4, 12.9, 17.2,
+  // 19.3 percent.
+  //   Conservative 8%  - ten of the eleven came in above it
+  //   Balanced    11%  - the middle study (median 11.3%)
+  //   Upper-Range 17%  - two of the eleven reached it
+  // Renovations since purchase are part of the same basis now, at the same rates: the
+  // measured share already includes each file's improvements, and a back-test on the
+  // ten delivered studies that carry a Step-1 estimate put the old Balanced figure at a
+  // median 2.5 times what the study delivered (nine of ten landed under the old
+  // Conservative figure), against a median 14% miss for this set with seven of ten
+  // inside the Conservative-to-Upper range. Land is still never depreciated and a
+  // renovation contains no land, so renovation dollars are added after land comes off.
+  // Re-measure at twenty delivered studies (Study_Stats texts the owner at the 20th).
+  var TIERS = { low: 0.08, mid: 0.11, high: 0.17 };
   var LAND_SHARE = 0.20;               // land defaults to 20% of price until the client says otherwise
   var $ = function(id) { return document.getElementById(id); };
   var pV = $('rcs-propValue'), lV = $('rcs-landValue'), tR = $('rcs-taxRate');
@@ -106,9 +103,9 @@
     rV = $('rcs-renoValue');
   }
 
-  // The printed label names the method. Once renovations are in play the old label
-  // ("25% of basis") stops describing the number above it, so it says both parts or
-  // neither - a stated method that is quietly wrong is worse than no method at all.
+  // The printed label names the method. With renovations entered the basis is larger
+  // than price minus land, so the label says so - a stated method that is quietly
+  // wrong is worse than no method at all.
   var resLabel = document.querySelector('.calc-result .res-label');
   var resLabelBase = resLabel ? resLabel.textContent : '';
 
@@ -121,13 +118,13 @@
     if (isNaN(reno) || reno < 0) reno = 0;
     var rate  = (parseFloat(tR.value) || 0) / 100;
     var basis = Math.max(price - land, 0);   // depreciable basis: land is never depreciated
-    function tier(k) { return (basis * TIERS[k] + reno * RENO_TIERS[k]) * rate; }
+    function tier(k) { return (basis + reno) * TIERS[k] * rate; }
     if (rLow)  rLow.textContent  = money(tier('low'));
     if (rMid)  rMid.textContent  = money(tier('mid'));
     if (rHigh) rHigh.textContent = money(tier('high'));
     if (resLabel) {
       resLabel.textContent = reno > 0
-        ? 'Estimated first-year tax savings · Balanced (25% of basis + 60% of renovations)'
+        ? 'Estimated first-year tax savings · Balanced (11% of basis, renovations included)'
         : resLabelBase;
     }
   }
