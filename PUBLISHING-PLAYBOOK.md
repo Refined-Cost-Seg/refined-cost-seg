@@ -545,3 +545,14 @@ Ethan's decision: when a study fee is negotiated, mint ONE random code for that 
 - **The screened benefit is shown in an amber box marked internal.** It is for the quoter only. Never copy it into a note, an invoice or an email.
 - **A commercial quote in Recent quotes** has no Save and send buttons (a commercial study has no questionnaire link); once paid it shows three buttons for the site visit: to book, booked, done.
 - The commercial terms page does not exist yet. When it is written it is legal text: the owners' written decision, recorded here, like `/terms`.
+
+## 2026-12-23 — The estimator's tiers are measured (8 / 11 / 17%)
+
+Decision: Ethan, 2026-12-23, "Fix it" (changelog O-1558). The 2026-10-29 note in `script.js` said to replace the industry band "after 10-20 studies"; eleven are delivered.
+
+- **The tiers.** Conservative 8%, Balanced 11%, Upper-Range 17% of depreciable basis, **renovations included** (price minus land, plus renovations since purchase). They replace 15/25/35% on the purchase and 40/60/70% on renovations. Source: ledger tab `Study_Stats`, the eleven studies delivered through 2026-12-16: 5.3, 8.1, 9.8, 10.0, 10.4, 11.3, 11.4, 11.4, 12.9, 17.2 and 19.3% of basis reclassified, improvements included. Ten of eleven came in above 8%; the median is 11.3%; two reached 17%.
+- **Why renovations lost their own rates.** Back-test on the ten delivered studies that carry a Step-1 estimate: the old Balanced figure was a median 2.5 times what the study delivered (1.3 to 4.8 times), and nine of ten clients landed under the old Conservative figure. One measured set on the whole basis misses by a median 14%, with seven of ten inside its Conservative-to-Upper range. Keeping 40/60/70% on renovations beside measured purchase rates did worse (median 36% miss).
+- **The site and the order form change in the same hour.** The form's q16, q17 and q18 run the same arithmetic and are the figures a client buys on; the page says the two agree. Never merge an estimator change before the form's calculation has changed, or after it by more than the deploy.
+- **The three "Illustrative examples" cards** on the home page are three price points at the Balanced rate (11%), no longer 22 / 25 / 32%.
+- **Re-measure at twenty delivered studies** (`Study_Stats` texts the owner at the 20th), and whenever a reviewer ruling moves a whole class.
+- **Not done here:** about sixty journal posts work their example at "around 22%" (some 24% to 32%), each with its own arithmetic; that sweep is its own decision and its own PR.
