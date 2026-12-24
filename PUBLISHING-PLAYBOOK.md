@@ -545,3 +545,7 @@ Ethan's decision: when a study fee is negotiated, mint ONE random code for that 
 - **The screened benefit is shown in an amber box marked internal.** It is for the quoter only. Never copy it into a note, an invoice or an email.
 - **A commercial quote in Recent quotes** has no Save and send buttons (a commercial study has no questionnaire link); once paid it shows three buttons for the site visit: to book, booked, done.
 - The commercial terms page does not exist yet. When it is written it is legal text: the owners' written decision, recorded here, like `/terms`.
+
+## 2026-12-24 — Referral wording: per new client, never per study
+
+The reward is $250 **for each new client** (Affiliate Agreement v2.0 section 2: one fee a client however many properties or orders). `/partners`, `/partners/thanks`, `/refer` and `/samples` said "per study" or "for every study we deliver"; all now say new client. The fine print also carries the agreement's rule that someone who contacted us before using the link earns no reward, and `/refer` now has the disclosure rule `/partners` already had. Never write "per study" about the referral reward. No change to the agreement.
