@@ -72,6 +72,24 @@
   status = 200
   force = false
 
+# Commercial Study Terms v1.0 (2026-12-25) — pretty URL. Unlisted on purpose: a commercial client reaches it from the
+# invoice footer; noindex, not in sitemap.xml or llms.txt, until the commercial line is offered publicly.
+[[redirects]]
+  from = "/terms/commercial"
+  to = "/terms-commercial.html"
+  status = 200
+  force = false
+
+[[headers]]
+  for = "/terms/commercial"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/terms-commercial*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # Study Terms v1.0 (2026-12-15) — pretty URL
 [[redirects]]
   from = "/terms"
