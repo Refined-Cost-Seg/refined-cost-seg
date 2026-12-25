@@ -402,7 +402,7 @@
     $('cby').innerHTML = $('by').innerHTML;
     $('ckind').innerHTML = '<option value="">Pick one</option>' + Object.keys(c.kinds).map(function(k){ return '<option value="' + esc(k) + '">' + esc(c.kinds[k]) + '</option>'; }).join('');
     say($('cmode'), cmode === 'send' ? (c.terms_ready ? '' : 'The commercial terms page is not set in the bridge yet, so no invoice can be sent.')
-      : 'Preview: this tab triages and prices. No invoice is sent until the commercial Study Terms are approved and published.', 'warn');
+      : 'Preview: this tab triages and prices. No invoice is sent until commercial quotes are switched on in the bridge.', 'warn');
   }
 
   function commercialAnswers(){
