@@ -28,9 +28,9 @@
    "kind": "review",
    "big": "★★★★★",
    "label": "Google review",
-   "text": "“Everything went very well. Very fast response back when i had questions.”",
+   "text": "“Seamless process. Very professional”",
    "more": [
-    "Annie R."
+    "Gohar I."
    ]
   },
   {
@@ -63,9 +63,9 @@
    "kind": "review",
    "big": "★★★★★",
    "label": "Google review",
-   "text": "“Seamless process and very thorough summary for our tax advisor”",
+   "text": "“Everything went very well. Very fast response back when i had questions.”",
    "more": [
-    "Steve M."
+    "Annie R."
    ]
   },
   {
@@ -94,9 +94,9 @@
    "kind": "review",
    "big": "★★★★★",
    "label": "Google review",
-   "text": "“Great in depth cost seg.”",
+   "text": "“Seamless process and very thorough summary for our tax advisor”",
    "more": [
-    "Tyler V."
+    "Steve M."
    ]
   },
   {
@@ -124,6 +124,15 @@
    "big": "7",
    "label": "recent studies",
    "text": "delivered in 7 business days or fewer"
+  },
+  {
+   "kind": "review",
+   "big": "★★★★★",
+   "label": "Google review",
+   "text": "“Great in depth cost seg.”",
+   "more": [
+    "Tyler V."
+   ]
   },
   {
    "kind": "total",
